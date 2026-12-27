@@ -12,7 +12,7 @@
 | 教程 / 脚本压缩包（GitHub Release） | https://github.com/bwdd-ui/tianyi-fnos-oneclick/releases/download/v20261227/fnos-reinstall-guide.zip | ~0.85 MB |
 | frp 客户端 `frp_0.72.0_linux_amd64.tar.gz`（GitHub Release） | https://github.com/bwdd-ui/tianyi-fnos-oneclick/releases/download/v20261227/frp_0.72.0_linux_amd64.tar.gz | 14,564,595 B |
 | fnOS 镜像 `fnos_Mainland-PE_x86_1.2.1202_3296.iso`（轻麦云盘） | https://www.qmpan.com/v/Yg7j5hQV | 3,780,542,464 B |
-| 离线 XFCE 包（339 个 deb，在线 apt 失败时自动兜底） | 轻麦 https://www.qmpan.com/v/6N2BWeFP ／ GitHub https://github.com/bwdd-ui/tianyi-fnos-oneclick/releases/download/v20261227/xfce-offline-bookworm-amd64.tar.gz | ~281 MB |
+| 离线 XFCE 包（339 个 deb，在线 apt 失败时自动兜底） | GitHub（优先）https://github.com/bwdd-ui/tianyi-fnos-oneclick/releases/download/v20261227/xfce-offline-bookworm-amd64.tar.gz ／ 轻麦（兜底）https://www.qmpan.com/v/6N2BWeFP | ~281 MB |
 
 **备用直链：**
 - frp 客户端兜底（123 云盘）：https://1676320.cdn.123clouddisk.com/1676320/%E8%87%AA%E7%94%A8%E7%A9%BA%E9%97%B4/%E7%9B%B4%E9%93%BE%E7%A9%BA%E9%97%B4/DSH%20GO%E5%AF%B9%E8%AF%9D%E8%B5%84%E6%96%99%E5%A4%87%E4%BB%BD/%E5%A4%A9%E7%BF%BC%E4%BA%91%E7%94%B5%E8%84%91%E5%AE%89%E8%A3%85%E9%A3%9E%E7%89%9B%E6%95%99%E7%A8%8B-20261226-1232/frp_0.72.0_linux_amd64.tar.gz

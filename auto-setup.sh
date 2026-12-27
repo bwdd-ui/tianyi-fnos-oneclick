@@ -26,10 +26,10 @@ timeout 1800 apt-get -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 
   firefox-esr xdg-utils fonts-noto-cjk dbus-x11 x11-xserver-utils \
   || echo '在线 apt 安装失败，尝试离线包...'
 
-# 2b) 在线装不上（网络被拦/超时）→ 下载离线包（轻麦直链优先，GitHub 备用）→ 本地 apt 源安装
+# 2b) 在线装不上（网络被拦/超时）→ 下载离线包（GitHub 优先，轻麦直链兜底）→ 本地 apt 源安装
 if ! dpkg -s xfce4 >/dev/null 2>&1 || ! dpkg -s firefox-esr >/dev/null 2>&1; then
   echo '检测到 XFCE/浏览器未装成功，启用离线包安装...'
-  XFCE_OFFLINE_URLS='https://www.qmpan.com/v/6N2BWeFP https://github.com/bwdd-ui/tianyi-fnos-oneclick/releases/download/v20261227/xfce-offline-bookworm-amd64.tar.gz'
+  XFCE_OFFLINE_URLS='https://github.com/bwdd-ui/tianyi-fnos-oneclick/releases/download/v20261227/xfce-offline-bookworm-amd64.tar.gz https://www.qmpan.com/v/6N2BWeFP'
   _dl_ok=0
   for _u in $XFCE_OFFLINE_URLS; do
     echo "下载离线包: $_u"

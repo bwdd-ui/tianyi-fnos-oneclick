@@ -10,7 +10,7 @@ reinstall.sh 本地补丁说明（通用版 · 2026-12-26）
    - 效果：飞牛安装完成前，自动 chroot 进新系统执行 auto-setup.sh
      （默认：设 root 密码、装 XFCE 桌面 + Firefox 浏览器、桌面「飞牛 NAS」图标（http://127.0.0.1:5666）、root 自动登录、开 SSH）
      XFCE 安装逻辑：先在线 apt（ustc 源）；失败自动下载离线包
-     （轻麦 https://www.qmpan.com/v/6N2BWeFP，GitHub 备用）用本地 apt 源安装。
+     （GitHub 优先 https://github.com/bwdd-ui/tianyi-fnos-oneclick/releases/download/v20261227/xfce-offline-bookworm-amd64.tar.gz，轻麦 https://www.qmpan.com/v/6N2BWeFP 兜底）用本地 apt 源安装。
    - auto-setup.sh（ROOT_PASSWORD 已设为 qqqun1053909905）
 
 2) frpc 直链覆盖 + tar 成员自动识别
