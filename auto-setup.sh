@@ -184,6 +184,17 @@ DESKTOP
 cp /usr/share/applications/fnos-nas.desktop /root/Desktop/fnos-nas.desktop
 chmod +x /root/Desktop/fnos-nas.desktop
 printf 'XDG_DESKTOP_DIR="$HOME/Desktop"\n' > /root/.config/user-dirs.dirs
+# 分辨率：虚拟显示器默认 1024x768 → 登录后自动设 1920x1080（可在「显示」设置里改）
+mkdir -p /root/.config/autostart
+cat > /root/.config/autostart/resolution.desktop <<'RESDESK'
+[Desktop Entry]
+Type=Application
+Name=Set Resolution 1920x1080
+Exec=sh -c "sleep 2; xrandr --output Virtual-1 --mode 1920x1080 2>/dev/null || true"
+Hidden=false
+NoDisplay=false
+X-GNOME-Autostart-enabled=true
+RESDESK
 
 # 5) 时区
 timedatectl set-timezone Asia/Shanghai || true
