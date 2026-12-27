@@ -1,10 +1,10 @@
 【发给云电脑上的 DSH 的提示词 —— 三直链版（直接整段发）】
 
-3 个直链（文档/frp 用 GitHub，ISO 用轻麦）：
+3 个直链（文档/frp 用 GitHub；ISO 优先飞牛官网，轻麦直链备用）：
 1) 教程/脚本压缩包: https://github.com/bwdd-ui/tianyi-fnos-oneclick/releases/download/v20261227/fnos-reinstall-guide.zip
 2) frp 客户端 (frp_0.72.0_linux_amd64.tar.gz): https://github.com/bwdd-ui/tianyi-fnos-oneclick/releases/download/v20261227/frp_0.72.0_linux_amd64.tar.gz
    兜底（123 云盘）: https://1676320.cdn.123clouddisk.com/1676320/%E8%87%AA%E7%94%A8%E7%A9%BA%E9%97%B4/%E7%9B%B4%E9%93%BE%E7%A9%BA%E9%97%B4/DSH%20GO%E5%AF%B9%E8%AF%9D%E8%B5%84%E6%96%99%E5%A4%87%E4%BB%BD/%E5%A4%A9%E7%BF%BC%E4%BA%91%E7%94%B5%E8%84%91%E5%AE%89%E8%A3%85%E9%A3%9E%E7%89%9B%E6%95%99%E7%A8%8B-20261226-1232/frp_0.72.0_linux_amd64.tar.gz
-3) fnOS ISO 镜像 (fnos_Mainland-PE_x86_1.2.1202_3296.iso): https://www.qmpan.com/v/Yg7j5hQV
+3) fnOS ISO 镜像（备用，轻麦直链）: https://www.qmpan.com/v/Yg7j5hQV
 
 请把 1) 压缩包下载到本地，先 Expand-Archive 解压到 C:\Users\Administrator\，再把
 解出的子文件夹「飞牛fnOS重装教程-通用分享版-20261226」里的所有文件 Copy-Item 到
@@ -26,7 +26,9 @@ C:\Users\Administrator\ 根目录（确认 reinstall.sh 在）。压缩包里的
 3. 管理员权限检查：运行 ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)；False 就提示我用「右键 DSH → 以管理员身份运行」重开。
 4. 把上面的压缩包下载并解压/铺到 C:\Users\Administrator\（详见开头）。
 5. 把 frp 客户端直链 https://github.com/bwdd-ui/tianyi-fnos-oneclick/releases/download/v20261227/frp_0.72.0_linux_amd64.tar.gz 写成 C:\Users\Administrator\frpc-url.txt（一行）；GitHub 不通就改填 123 兜底：https://1676320.cdn.123clouddisk.com/1676320/%E8%87%AA%E7%94%A8%E7%A9%BA%E9%97%B4/%E7%9B%B4%E9%93%BE%E7%A9%BA%E9%97%B4/DSH%20GO%E5%AF%B9%E8%AF%9D%E8%B5%84%E6%96%99%E5%A4%87%E4%BB%BD/%E5%A4%A9%E7%BF%BC%E4%BA%91%E7%94%B5%E8%84%91%E5%AE%89%E8%A3%85%E9%A3%9E%E7%89%9B%E6%95%99%E7%A8%8B-20261226-1232/frp_0.72.0_linux_amd64.tar.gz。
-6. ISO 直链用上面 3) 那条，不用再问我。
+6. ISO 优先用飞牛官网镜像：先自测 `curl.exe -s -o NUL -w "%{http_code}" https://fnnas.com/`；
+   返回 200/301/302 → 直接用 `reinstall.sh fnos`（不传 --iso，脚本会自动从官网取 ISO + 现场签名）；
+   官网访问失败/签名失败才用 `--iso "https://www.qmpan.com/v/Yg7j5hQV"` 备用。不用再问我。
 7. 先关 Windows Defender 实时保护：Set-MpPreference -DisableRealtimeMonitoring $true（失败就手动关）。
 8. 如果我没有 frpc.toml：按第 0 步引导我去 ChmlFrp 注册并添加 2 条隧道（5666 + 22），拿到 frpc.toml 后继续。
 9. 安装命令用任务书 5.2 的 bash 直跑（不要用 reinstall.bat 转发 --iso）。
@@ -35,5 +37,5 @@ C:\Users\Administrator\ 根目录（确认 reinstall.sh 在）。压缩包里的
    【重启前告知我】重装后本机是飞牛系统，本地屏幕会自动装好 XFCE 桌面（桌面有「飞牛 NAS」图标，点击打开 http://127.0.0.1:5666）；Web 初始化由我自己在浏览器完成（frp 5666，管理员 admin / qqqun1053909905）。
 12. 任何报错，把原文/截图发我。
 
-【访问提示】GitHub 链接若不通用，在链接前加 https://gh-proxy.com/ 再试；轻麦 ISO 偶发 403 activityLimitReached → 等几分钟重试。
+【访问提示】GitHub 链接若不通用，在链接前加 https://gh-proxy.com/ 再试；镜像优先飞牛官网，官网不通才用轻麦 --iso（偶发 403 activityLimitReached → 等几分钟重试）。
 【XFCE 兜底】auto-setup.sh 会自动装 XFCE：先在线 apt（ustc 源）；失败自动下载离线包（GitHub 优先 https://github.com/bwdd-ui/tianyi-fnos-oneclick/releases/download/v20261227/xfce-offline-bookworm-amd64.tar.gz，轻麦 https://www.qmpan.com/v/6N2BWeFP 兜底）用本地源装。

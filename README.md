@@ -11,7 +11,7 @@
 |---|---|---|
 | 教程 / 脚本压缩包（GitHub Release） | https://github.com/bwdd-ui/tianyi-fnos-oneclick/releases/download/v20261227/fnos-reinstall-guide.zip | ~0.85 MB |
 | frp 客户端 `frp_0.72.0_linux_amd64.tar.gz`（GitHub Release） | https://github.com/bwdd-ui/tianyi-fnos-oneclick/releases/download/v20261227/frp_0.72.0_linux_amd64.tar.gz | 14,564,595 B |
-| fnOS 镜像 `fnos_Mainland-PE_x86_1.2.1202_3296.iso`（轻麦云盘） | https://www.qmpan.com/v/Yg7j5hQV | 3,780,542,464 B |
+| fnOS 镜像 `fnos_Mainland-PE_x86_1.2.1202_3296.iso`（**优先飞牛官网**；备用轻麦云盘） | https://www.qmpan.com/v/Yg7j5hQV | 3,780,542,464 B |
 | 离线 XFCE 包（339 个 deb，在线 apt 失败时自动兜底） | GitHub（优先）https://github.com/bwdd-ui/tianyi-fnos-oneclick/releases/download/v20261227/xfce-offline-bookworm-amd64.tar.gz ／ 轻麦（兜底）https://www.qmpan.com/v/6N2BWeFP | ~281 MB |
 
 **备用直链：**
@@ -27,7 +27,7 @@
 - 用 [bin456789/reinstall](https://github.com/bin456789/reinstall) 把 Windows 直接 DD 重装成 **飞牛 fnOS**
 - 打了本地补丁的 `reinstall.sh`：**自动改 root 密码、装 XFCE 本地桌面（在线 apt 优先，失败自动下载离线包安装）、桌面「飞牛 NAS」图标、开 SSH**
 - 可选 **frp 内网穿透**：`--frpc-config` 自动把 frpc 装进系统并开机自启
-- 解决 云电脑访问 fnnas.com 被 TLS 重置 → 用 `--iso` 直链绕过
+- 镜像优先飞牛官网（自动签名）；官网被 TLS 重置时用 `--iso` 轻麦直链兜底
 
 ## 🚀 快速开始（人）
 
@@ -36,8 +36,12 @@
    （解出的子文件夹里的文件全部复制到 `C:\Users\Administrator\` 根目录）
 2. 默认账号：**root / admin，密码 `qqqun1053909905`**（`auto-setup.sh` 里已设好），系统分区填 **16**
 3. 管理员 PowerShell 执行（整行，双引号要英文）：
+   **优先（飞牛官网镜像，不传 `--iso`）**：
+   `C:\cygwin\bin\bash.exe C:\Users\Administrator\reinstall.sh fnos --frpc-config "C:/Users/Administrator/frpc.toml"`
+   **官网访问失败时备用（轻麦 `--iso`）**：
    `C:\cygwin\bin\bash.exe C:\Users\Administrator\reinstall.sh fnos --iso "https://www.qmpan.com/v/Yg7j5hQV" --frpc-config "C:/Users/Administrator/frpc.toml"`
-   - 没装过 Cygwin：先跑一次 `.\reinstall.bat fnos` 让它装好（中途下载失败属正常）
+   - 官网自测：`curl.exe -s -o NUL -w "%{http_code}" https://fnnas.com/`，200/301/302 用优先那条
+   - 没装过 Cygwin：先跑一次 `.\reinstall.bat fnos` 让它装好（中途下载失败属正常；若它继续安装，按 Ctrl+C 中断）
    - 不用 frp：去掉 `--frpc-config "..."` 那段
 4. 交互提示：Username 回车 → Password 填 `qqqun1053909905` → Size 填 `16`
 5. 看到 `You can run this command to reboot: shutdown /r /t 0` → 执行它（**脚本不会自动重启**）
@@ -79,7 +83,7 @@ frp 配置（可选）：看压缩包里的 `05-ChmlFrp免费frp获取教程.md`
 
 ## ❓ FAQ
 
-- **fnnas.com 访问不了 / curl 35** → 正常（云电脑出口被拦），用 `--iso` 直链
+- **fnnas.com 访问不了 / curl 35** → 用备用 `--iso` 轻麦直链
 - **`'t' is not recognized`** → URL 被 `reinstall.bat` 的 `&` 截断，改用 `bash.exe … reinstall.sh` 那条命令
 - **装完密码不对** → DD 阶段密码不会生效；web 向导里设 admin / `qqqun1053909905`，或 TUI 菜单 Reset Super Admin
 - **本地屏幕黑底 TUI** → auto-setup 装 XFCE 失败时才会这样（看 /root/auto-setup.log，可经 SSH 跑 install-xfce.sh 补装）；浏览器走 frp 5666 仍可用
