@@ -3,7 +3,7 @@
 3 个直链（文档/frp 用 GitHub；ISO 优先飞牛官网，轻麦直链备用）：
 1) 教程/脚本压缩包: https://github.com/bwdd-ui/tianyi-fnos-oneclick/releases/download/v20261227/fnos-reinstall-guide.zip
 2) frp 客户端 (frp_0.72.0_linux_amd64.tar.gz): https://github.com/bwdd-ui/tianyi-fnos-oneclick/releases/download/v20261227/frp_0.72.0_linux_amd64.tar.gz
-   兜底（123 云盘）: https://1676320.cdn.123clouddisk.com/1676320/%E8%87%AA%E7%94%A8%E7%A9%BA%E9%97%B4/%E7%9B%B4%E9%93%BE%E7%A9%BA%E9%97%B4/DSH%20GO%E5%AF%B9%E8%AF%9D%E8%B5%84%E6%96%99%E5%A4%87%E4%BB%BD/%E5%A4%A9%E7%BF%BC%E4%BA%91%E7%94%B5%E8%84%91%E5%AE%89%E8%A3%85%E9%A3%9E%E7%89%9B%E6%95%99%E7%A8%8B-20261226-1232/frp_0.72.0_linux_amd64.tar.gz
+   兜底（123 云盘）: https://1676320.cdn.123clouddisk.com/1676320/%E8%87%AA%E7%94%A8%E7%A9%BA%E9%97%B4/%E7%9B%B4%E9%93%BE%E7%A9%BA%E9%97%B4/DSH%20GO%E5%AF%B9%E8%AF%9D%E8%B5%84%E6%96%99%E5%A4%87%E4%BB%BD/%E8%BD%BB%E9%BA%A6%E4%BA%91%E7%9B%98%E4%B8%8A%E4%BC%A0-%E9%80%9A%E7%94%A8%E5%88%86%E4%BA%AB%E7%89%88-20261226/frp_0.72.0_linux_amd64.tar.gz
 3) fnOS ISO 镜像（备用，轻麦直链）: https://www.qmpan.com/v/Yg7j5hQV
 
 请把 1) 压缩包下载到本地，先 Expand-Archive 解压到 C:\Users\Administrator\，再把
@@ -25,7 +25,7 @@ C:\Users\Administrator\ 根目录（确认 reinstall.sh 在）。压缩包里的
    等我重置好并确认后，重新自检通过再继续。
 3. 管理员权限检查：运行 ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)；False 就提示我用「右键 DSH → 以管理员身份运行」重开。
 4. 把上面的压缩包下载并解压/铺到 C:\Users\Administrator\（详见开头）。
-5. 把 frp 客户端直链 https://github.com/bwdd-ui/tianyi-fnos-oneclick/releases/download/v20261227/frp_0.72.0_linux_amd64.tar.gz 写成 C:\Users\Administrator\frpc-url.txt（一行）；GitHub 不通就改填 123 兜底：https://1676320.cdn.123clouddisk.com/1676320/%E8%87%AA%E7%94%A8%E7%A9%BA%E9%97%B4/%E7%9B%B4%E9%93%BE%E7%A9%BA%E9%97%B4/DSH%20GO%E5%AF%B9%E8%AF%9D%E8%B5%84%E6%96%99%E5%A4%87%E4%BB%BD/%E5%A4%A9%E7%BF%BC%E4%BA%91%E7%94%B5%E8%84%91%E5%AE%89%E8%A3%85%E9%A3%9E%E7%89%9B%E6%95%99%E7%A8%8B-20261226-1232/frp_0.72.0_linux_amd64.tar.gz。
+5. 把 frp 客户端直链 https://github.com/bwdd-ui/tianyi-fnos-oneclick/releases/download/v20261227/frp_0.72.0_linux_amd64.tar.gz 写成 C:\Users\Administrator\frpc-url.txt（一行）；GitHub 不通就改填 123 兜底：https://1676320.cdn.123clouddisk.com/1676320/%E8%87%AA%E7%94%A8%E7%A9%BA%E9%97%B4/%E7%9B%B4%E9%93%BE%E7%A9%BA%E9%97%B4/DSH%20GO%E5%AF%B9%E8%AF%9D%E8%B5%84%E6%96%99%E5%A4%87%E4%BB%BD/%E8%BD%BB%E9%BA%A6%E4%BA%91%E7%9B%98%E4%B8%8A%E4%BC%A0-%E9%80%9A%E7%94%A8%E5%88%86%E4%BA%AB%E7%89%88-20261226/frp_0.72.0_linux_amd64.tar.gz。
 6. ISO 优先用飞牛官网镜像：先自测 `curl.exe -s -o NUL -w "%{http_code}" https://fnnas.com/`；
    返回 200/301/302 → 直接用 `reinstall.sh fnos`（不传 --iso，脚本会自动从官网取 ISO + 现场签名）；
    官网访问失败/签名失败才用 `--iso "https://www.qmpan.com/v/Yg7j5hQV"` 备用。不用再问我。

@@ -15,7 +15,7 @@
 | 离线 XFCE 包（339 个 deb，在线 apt 失败时自动兜底） | GitHub（优先）https://github.com/bwdd-ui/tianyi-fnos-oneclick/releases/download/v20261227/xfce-offline-bookworm-amd64.tar.gz ／ 轻麦（兜底）https://www.qmpan.com/v/6N2BWeFP | ~281 MB |
 
 **备用直链：**
-- frp 客户端兜底（123 云盘）：https://1676320.cdn.123clouddisk.com/1676320/%E8%87%AA%E7%94%A8%E7%A9%BA%E9%97%B4/%E7%9B%B4%E9%93%BE%E7%A9%BA%E9%97%B4/DSH%20GO%E5%AF%B9%E8%AF%9D%E8%B5%84%E6%96%99%E5%A4%87%E4%BB%BD/%E5%A4%A9%E7%BF%BC%E4%BA%91%E7%94%B5%E8%84%91%E5%AE%89%E8%A3%85%E9%A3%9E%E7%89%9B%E6%95%99%E7%A8%8B-20261226-1232/frp_0.72.0_linux_amd64.tar.gz
+- frp 客户端兜底（123 云盘）：https://1676320.cdn.123clouddisk.com/1676320/%E8%87%AA%E7%94%A8%E7%A9%BA%E9%97%B4/%E7%9B%B4%E9%93%BE%E7%A9%BA%E9%97%B4/DSH%20GO%E5%AF%B9%E8%AF%9D%E8%B5%84%E6%96%99%E5%A4%87%E4%BB%BD/%E8%BD%BB%E9%BA%A6%E4%BA%91%E7%9B%98%E4%B8%8A%E4%BC%A0-%E9%80%9A%E7%94%A8%E5%88%86%E4%BA%AB%E7%89%88-20261226/frp_0.72.0_linux_amd64.tar.gz
 - 教程压缩包兜底（轻麦云盘）：https://www.qmpan.com/v/CnxUSffs
 
 > GitHub 直连不了：在链接前加 `https://gh-proxy.com/` 再试。
