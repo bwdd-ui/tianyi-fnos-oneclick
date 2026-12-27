@@ -46,6 +46,14 @@
 
 frp 配置（可选）：看压缩包里的 `05-ChmlFrp免费frp获取教程.md` —— ChmlFrp 免费注册 → 添加 2 条 TCP 隧道（5666 必须 + 22 必须）→ 拿到 `frpc.toml`。
 
+## ⚡ 一句话用法（套娃）
+
+把下面这句发给云电脑上的 DSH 即可：
+
+> 请读取 https://github.com/bwdd-ui/tianyi-fnos-oneclick/blob/main/ONE-SENTENCE-PROMPT.md 并按里面的提示词执行，把这台云电脑重装为飞牛 fnOS。
+
+（`ONE-SENTENCE-PROMPT.md` 里就是完整那句提示词：含 ZIP/ISO/frp/离线包链接、授权、ChmlFrp 引导与系统自检要求。）
+
 ## 🤖 用 AI（DeepSeek Harness 等）一键装
 
 把压缩包里的 **`03-提示词-发给云电脑DSH-通用模板.txt`** 整段复制发给云电脑上的 DSH；它会读同目录的 `02-AI自动安装任务书-通用模板.md` 并自动执行（已完成脱敏，占位符已填）。
