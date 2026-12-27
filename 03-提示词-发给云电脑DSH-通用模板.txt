@@ -18,7 +18,11 @@ C:\Users\Administrator\ 根目录（确认 reinstall.sh 在）。压缩包里的
    （Start-Process "https://panel.chmlfrp.net/"），引导我注册账号、完成实名、添加 2 条 TCP 隧道
    （飞牛 Web: 本地 127.0.0.1 端口 5666；SSH: 本地 127.0.0.1 端口 22），按 05 教程拿到 frpc.toml（详见任务书 5.1）。
 1. 授权确认：我已知晓并同意全盘擦除（Windows 和本机 DSH 都会被删）；不用再向我确认，直接执行。
-2. 【先做】先在天翼云电脑客户端把系统重置为 Windows Server 2022 版（Windows 10 版本）官方原厂镜像（客户端→系统重装→系统还原，见《飞牛系统安装注意事项.jpg》）；否则有些指令会出错。
+2. 【第一步 · 系统自检】重装前先执行 PowerShell 检查系统：
+   (Get-CimInstance Win32_OperatingSystem) | Select-Object Caption,BuildNumber
+   若 Caption 含 "Server 2022" 或 BuildNumber 为 20348 → 通过，继续；
+   否则停止，提醒我：「当前系统不是 Windows Server 2022，请先在天翼云电脑客户端 → 系统重装 → 系统还原 → 选择 Windows Server 2022 原厂镜像（Windows 10 版本，见《飞牛系统安装注意事项.jpg》）重置后再试」；
+   等我重置好并确认后，重新自检通过再继续。
 3. 管理员权限检查：运行 ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)；False 就提示我用「右键 DSH → 以管理员身份运行」重开。
 4. 把上面的压缩包下载并解压/铺到 C:\Users\Administrator\（详见开头）。
 5. 把 frp 客户端直链 https://github.com/bwdd-ui/tianyi-fnos-oneclick/releases/download/v20261227/frp_0.72.0_linux_amd64.tar.gz 写成 C:\Users\Administrator\frpc-url.txt（一行）；GitHub 不通就改填 123 兜底：https://1676320.cdn.123clouddisk.com/1676320/%E8%87%AA%E7%94%A8%E7%A9%BA%E9%97%B4/%E7%9B%B4%E9%93%BE%E7%A9%BA%E9%97%B4/DSH%20GO%E5%AF%B9%E8%AF%9D%E8%B5%84%E6%96%99%E5%A4%87%E4%BB%BD/%E5%A4%A9%E7%BF%BC%E4%BA%91%E7%94%B5%E8%84%91%E5%AE%89%E8%A3%85%E9%A3%9E%E7%89%9B%E6%95%99%E7%A8%8B-20261226-1232/frp_0.72.0_linux_amd64.tar.gz。

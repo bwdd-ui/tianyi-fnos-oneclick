@@ -31,7 +31,7 @@
 
 ## 🚀 快速开始（人）
 
-0. **先做**：天翼云电脑客户端 → 系统重装 → 系统还原 → 选 **Windows Server 2022** 原厂镜像（Windows 10 版本，见《飞牛系统安装注意事项.jpg》）。旧系统可能导致部分指令出错。
+0. **第一步 · 系统自检**：`(Get-CimInstance Win32_OperatingSystem) | Select-Object Caption,BuildNumber` —— Caption 含 **Server 2022** / BuildNumber **20348** 才通过；否则先去 天翼云电脑客户端 → 系统重装 → 系统还原 → 选 **Windows Server 2022** 原厂镜像（Windows 10 版本，见《飞牛系统安装注意事项.jpg》）重置后再继续。
 1. 下载上面的**教程/脚本压缩包** → 解压到 `C:\Users\Administrator\`
    （解出的子文件夹里的文件全部复制到 `C:\Users\Administrator\` 根目录）
 2. 默认账号：**root / admin，密码 `qqqun1053909905`**（`auto-setup.sh` 里已设好），系统分区填 **16**
