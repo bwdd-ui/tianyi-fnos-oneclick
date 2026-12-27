@@ -37,4 +37,8 @@ reinstall.sh 本地补丁说明（通用版 · 2026-12-26）
    - 安装 locales + firefox-esr-l10n-zh-cn，生成 zh_CN.UTF-8
    - 写 /etc/default/locale 与 /etc/environment（LANG/LANGUAGE/LC_ALL = zh_CN.UTF-8）
    - 重启 lightdm 后 XFCE 桌面/应用/Firefox 界面为中文
+6) 桌面体验（2026-12-27 补）
+   - XFCE 面板默认放到底部（Windows 任务栏样式，xfconf position p=10）
+   - 分辨率默认 1024x768 → 登录自动设 1920x1080
+   - Firefox 中文：系统默认 pref（defaults/pref/zz-locale.js）+ profile user.js
 
