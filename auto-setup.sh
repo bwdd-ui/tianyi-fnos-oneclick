@@ -183,6 +183,29 @@ StartupNotify=false
 DESKTOP
 cp /usr/share/applications/fnos-nas.desktop /root/Desktop/fnos-nas.desktop
 chmod +x /root/Desktop/fnos-nas.desktop
+# 额外桌面图标（本地 Web 应用 + 原生应用）
+add_icon() {
+  local file="$1" name="$2" exec="$3" icon="$4" comment="$5"
+  cat > "/root/Desktop/$file" <<ICONEOF
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=$name
+Comment=$comment
+Exec=$exec
+Icon=$icon
+Terminal=false
+Categories=Network;System;
+StartupNotify=false
+ICONEOF
+  chmod +x "/root/Desktop/$file"
+}
+add_icon "牛管家.desktop" "牛管家" 'sh -c "firefox-esr http://127.0.0.1:38080 || xdg-open http://127.0.0.1:38080"' "web-browser" "打开牛管家 CowButler"
+add_icon "Frpc.desktop" "Frpc" 'sh -c "firefox-esr http://127.0.0.1:12366 || xdg-open http://127.0.0.1:12366"' "network-server" "打开 Frpc 管理界面"
+add_icon "资源库.desktop" "资源库" 'sh -c "firefox-esr http://127.0.0.1:3211 || xdg-open http://127.0.0.1:3211"' "applications-internet" "打开资源库"
+add_icon "终端.desktop" "终端" "xfce4-terminal" "utilities-terminal" "打开终端"
+add_icon "文件管理.desktop" "文件管理" "thunar" "system-file-manager" "打开文件管理器"
+add_icon "系统设置.desktop" "系统设置" "xfce4-settings-manager" "preferences-system" "打开系统设置"
 printf 'XDG_DESKTOP_DIR="$HOME/Desktop"\n' > /root/.config/user-dirs.dirs
 # 分辨率：虚拟显示器默认 1024x768 → 登录后自动设 1920x1080（可在「显示」设置里改）
 mkdir -p /root/.config/autostart
@@ -200,6 +223,7 @@ cat > /usr/local/bin/fnos-panel-bottom.sh <<'PANELSH'
 #!/bin/sh
 sleep 3
 xfconf-query -c xfce4-panel -p /panels/panel-1/position -s 'p=10;x=0;y=0' 2>/dev/null || true
+xfconf-query -c xfce4-panel -p /panels/panel-1/autohide-behavior -s 1 2>/dev/null || xfconf-query -c xfce4-panel -p /panels/panel-1/autohide-behavior -n -t int -s 1 2>/dev/null || true
 PANELSH
 chmod +x /usr/local/bin/fnos-panel-bottom.sh
 cat > /root/.config/autostart/panel-bottom.desktop <<'PANELDESK'
