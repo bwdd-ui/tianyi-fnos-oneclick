@@ -1,29 +1,132 @@
 #!/bin/bash
 # ============================================================
-# auto-setup.sh —— 本地补丁自动定制脚本（模板）
+# auto-setup.sh —— 本地补丁自动定制脚本
 # 执行时机：飞牛安装完成前，由补丁版 reinstall.sh 自动 chroot 执行
-# 可按需修改/增删下面的定制内容
+# 内容：root 密码 / XFCE 桌面 + 浏览器 / 桌面「飞牛 NAS」图标 / SSH
 # ============================================================
+exec > >(tee -a /root/auto-setup.log) 2>&1
 
 # 1) 设置 root 密码（通用版默认：qqqun1053909905；请自行改强密码）
 ROOT_PASSWORD='qqqun1053909905'
 echo "root:${ROOT_PASSWORD}" | chpasswd
 
-# 2) 安装本地桌面 XFCE（不需要本地桌面可删除 2) 整段）
+# 2) 安装 XFCE 桌面 + 浏览器（Xserver 必须显式装，否则 lightdm 起不来会黑屏）
 export DEBIAN_FRONTEND=noninteractive
-# 飞牛自带源指向 fnnas.com（云电脑可能被拦），补一个 Debian 官方源保证软件可装
-echo 'deb http://deb.debian.org/debian bookworm main' > /etc/apt/sources.list.d/debian-main.list
-timeout 240 apt-get -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 -o Acquire::Retries=1 update -y || echo '部分源更新失败，继续'
-timeout 900 apt-get -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 -o Acquire::Retries=1 install -y --no-install-recommends xfce4 xfce4-terminal lightdm lightdm-gtk-greeter \
-  fonts-noto-cjk dbus-x11 x11-xserver-utils || echo 'XFCE 安装失败，可稍后经 frp SSH 手动装'
+# 飞牛自带源指向 fnnas.com（云电脑可能被拦）→ 注释掉，补 Debian 官方源
+for f in /etc/apt/sources.list /etc/apt/sources.list.d/*; do
+  [ -f "$f" ] || continue
+  if grep -qiE 'fnnas\.com|fygonas\.com' "$f" 2>/dev/null; then
+    sed -i 's/^[[:space:]]*deb /#deb /' "$f"
+  fi
+done
+echo 'deb http://mirrors.ustc.edu.cn/debian bookworm main' > /etc/apt/sources.list.d/debian-main.list
+timeout 300 apt-get -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 -o Acquire::Retries=1 update -y || echo '部分源更新失败，继续'
+timeout 1800 apt-get -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 -o Acquire::Retries=1 install -y --no-install-recommends \
+  xserver-xorg xinit xfce4 xfce4-terminal xfdesktop4 lightdm lightdm-gtk-greeter \
+  firefox-esr xdg-utils fonts-noto-cjk dbus-x11 x11-xserver-utils \
+  || echo 'XFCE/浏览器 安装失败，可稍后经 frp SSH 手动装（日志见 /root/auto-setup.log）'
 
-# 3) 默认启动图形界面（重启后本地屏幕直接进桌面）
+# 3) 默认启动图形界面 + 自动登录 root 进 XFCE
 systemctl set-default graphical.target
+systemctl enable lightdm 2>/dev/null || true
+mkdir -p /etc/lightdm/lightdm.conf.d
+cat > /etc/lightdm/lightdm.conf.d/50-autologin.conf <<'AUTOLOGIN'
+[Seat:*]
+autologin-user=root
+autologin-user-timeout=0
+autologin-session=xfce
+AUTOLOGIN
 
-# 4) 时区（可选）
+# 4) 桌面「飞牛 NAS」图标 → 点击打开 http://127.0.0.1:5666
+mkdir -p /usr/share/pixmaps /root/Desktop /root/.config
+base64 -d > /usr/share/pixmaps/fnos-nas.png <<'ICONB64'
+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
+ICONB64
+cat > /usr/share/applications/fnos-nas.desktop <<'DESKTOP'
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=飞牛 NAS
+Name[en]=fnOS NAS
+Comment=打开飞牛 Web 管理界面（http://127.0.0.1:5666）
+Exec=sh -c "firefox-esr http://127.0.0.1:5666 || xdg-open http://127.0.0.1:5666"
+Icon=/usr/share/pixmaps/fnos-nas.png
+Terminal=false
+Categories=Network;System;
+StartupNotify=false
+DESKTOP
+cp /usr/share/applications/fnos-nas.desktop /root/Desktop/fnos-nas.desktop
+chmod +x /root/Desktop/fnos-nas.desktop
+printf 'XDG_DESKTOP_DIR="$HOME/Desktop"\n' > /root/.config/user-dirs.dirs
+
+# 5) 时区
 timedatectl set-timezone Asia/Shanghai || true
 
-# 5) 开启 SSH 服务并允许 root 密码登录（「重装后远程操控教程」的 SSH 通道，默认开启）
+# 6) 开启 SSH 服务并允许 root 密码登录（「重装后远程操控教程」的 SSH 通道，默认开启）
 sed -i -E 's/^#?[[:space:]]*PermitRootLogin.*/PermitRootLogin yes/' /etc/ssh/sshd_config
 sed -i -E 's/^#?[[:space:]]*PasswordAuthentication.*/PasswordAuthentication yes/' /etc/ssh/sshd_config
 grep -q '^PermitRootLogin yes' /etc/ssh/sshd_config || echo 'PermitRootLogin yes' >> /etc/ssh/sshd_config

@@ -8,7 +8,7 @@ reinstall.sh 本地补丁说明（通用版 · 2026-12-26）
      fnos 安装流程末尾（add_fix_eth_name_systemd_service $os_dir 之后）插入：
        if [ -f /configs/auto-setup.sh ]; then ... chroot /os /bin/bash /root/auto-setup.sh ...
    - 效果：飞牛安装完成前，自动 chroot 进新系统执行 auto-setup.sh
-     （默认：设 root 密码、装 XFCE 桌面、开 SSH）
+     （默认：设 root 密码、装 XFCE 桌面 + Firefox 浏览器、桌面「飞牛 NAS」图标（http://127.0.0.1:5666）、root 自动登录、开 SSH）
    - auto-setup.sh（ROOT_PASSWORD 已设为 qqqun1053909905）
 
 2) frpc 直链覆盖 + tar 成员自动识别

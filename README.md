@@ -33,16 +33,17 @@
 0. **先做**：天翼云电脑客户端 → 系统重装 → 系统还原 → 选 **Windows Server 2022** 原厂镜像（Windows 10 版本，见《飞牛系统安装注意事项.jpg》）。旧系统可能导致部分指令出错。
 1. 下载上面的**教程/脚本压缩包** → 解压到 `C:\Users\Administrator\`
    （解出的子文件夹里的文件全部复制到 `C:\Users\Administrator\` 根目录）
-2. 默认账号：**root / admin，密码 `qqqun1053909905`**（`auto-setup.sh` 里已设好）
+2. 默认账号：**root / admin，密码 `qqqun1053909905`**（`auto-setup.sh` 里已设好），系统分区填 **16**
 3. 管理员 PowerShell 执行（整行，双引号要英文）：
    `C:\cygwin\bin\bash.exe C:\Users\Administrator\reinstall.sh fnos --iso "https://www.qmpan.com/v/Yg7j5hQV" --frpc-config "C:/Users/Administrator/frpc.toml"`
    - 没装过 Cygwin：先跑一次 `.\reinstall.bat fnos` 让它装好（中途下载失败属正常）
    - 不用 frp：去掉 `--frpc-config "..."` 那段
 4. 交互提示：Username 回车 → Password 填 `qqqun1053909905` → Size 填 `16`
 5. 看到 `You can run this command to reboot: shutdown /r /t 0` → 执行它（**脚本不会自动重启**）
-6. 等 20~40 分钟 → 浏览器 `http://<云电脑IP>:5666` → 初始化向导：管理员账号填 **admin**（不能填 root），密码 `qqqun1053909905`
+6. 等 20~40 分钟 → 浏览器 `http://<云电脑IP>:5666` → 初始化向导：管理员账号填 **admin**（不能填 root），密码 `qqqun1053909905`（初始化由你手动完成）
+7. 本地屏幕：auto-setup 已自动装好 **XFCE 桌面**（+ Firefox + root 自动登录），桌面有「**飞牛 NAS**」图标，点它打开 http://127.0.0.1:5666；如果 XFCE 没装上，本地是飞牛原生黑底 TUI（正常），Web 界面改用 frp 5666 访问
 
-frp 配置（可选）：看压缩包里的 `05-ChmlFrp免费frp获取教程.md` —— ChmlFrp 免费注册 → 添加 1 条 TCP 隧道（5666）→ 拿到 `frpc.toml`。
+frp 配置（可选）：看压缩包里的 `05-ChmlFrp免费frp获取教程.md` —— ChmlFrp 免费注册 → 添加 2 条 TCP 隧道（5666 必须 + 22 必须）→ 拿到 `frpc.toml`。
 
 ## 🤖 用 AI（DeepSeek Harness 等）一键装
 
@@ -58,7 +59,7 @@ frp 配置（可选）：看压缩包里的 `05-ChmlFrp免费frp获取教程.md`
 | 03-提示词-发给云电脑DSH-通用模板.txt | 发给 DSH 的提示词（三直链版） |
 | 04-补丁说明-通用版.txt | reinstall.sh 本地补丁原理/回退 |
 | 05-ChmlFrp免费frp获取教程.md | 免费 frp 申请教程 |
-| auto-setup.sh | 安装时自动定制（root 密码 / XFCE / SSH） |
+| auto-setup.sh | 安装时自动定制（root 密码 / XFCE + 浏览器 + 桌面「飞牛 NAS」图标 / root 自动登录 / SSH） |
 | frpc-url.txt | frp 客户端直链（已填） |
 | frpc配置模板.toml | 自己 frp 服务器的配置模板 |
 | reinstall.sh / reinstall-原版无补丁.sh | 补丁版（用这个）/ 官方原版备份 |
@@ -72,7 +73,7 @@ frp 配置（可选）：看压缩包里的 `05-ChmlFrp免费frp获取教程.md`
 - **fnnas.com 访问不了 / curl 35** → 正常（云电脑出口被拦），用 `--iso` 直链
 - **`'t' is not recognized`** → URL 被 `reinstall.bat` 的 `&` 截断，改用 `bash.exe … reinstall.sh` 那条命令
 - **装完密码不对** → DD 阶段密码不会生效；web 向导里设 admin / `qqqun1053909905`，或 TUI 菜单 Reset Super Admin
-- **本地屏幕黑底 TUI** → 飞牛原生没有本地桌面，正常；auto-setup 默认装了 XFCE
+- **本地屏幕黑底 TUI** → auto-setup 装 XFCE 失败时才会这样（看 /root/auto-setup.log，可经 SSH 跑 install-xfce.sh 补装）；浏览器走 frp 5666 仍可用
 - **SSH 连不上** → 飞牛默认关 SSH：系统设置 → SSH，用户管理 → 启用 SSH
 - **frp 直链 malwareDetected** → 上游安全扫描误报；删掉 `C:\Users\Administrator\frpc-url.txt` 让脚本走官方镜像下载 frpc（或换源）
 
