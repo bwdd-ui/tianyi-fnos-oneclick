@@ -25,3 +25,12 @@ reinstall.sh 本地补丁说明（通用版 · 2026-12-26）
    - 回退：换用 reinstall-原版无补丁.sh 即可回到官方原版（就没有自动定制/直链覆盖）
 
 本说明不含任何密码、token、账号或私有链接。
+
+4) 2026-12-27 实测修复（首版 auto-setup 在 chroot 里 XFCE 没装上的原因）
+   - chroot 里 /tmp 不存在 → mkdir -p /tmp /var/tmp /run
+   - /etc/resolv.conf 是指向 /run/resolvconf/resolv.conf 的符号链接，直接 cp 会失败
+     → 写真实目标文件，DNS 恢复（否则 apt/curl 全部 Could not resolve host）
+   - chroot 里 systemctl enable 不可用 → 用符号链接启用 lightdm / ssh
+   - lightdm 默认用 tty7、fnOS TUI 占 tty1 → 设 minimum-vt=1 并 mask getty@tty1
+   - Debian PAM 默认拦 root 自动登录 → 注释 lightdm-autologin 的 user != root 行
+

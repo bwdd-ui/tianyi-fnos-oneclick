@@ -6,6 +6,16 @@
 # ============================================================
 exec > >(tee -a /root/auto-setup.log) 2>&1
 
+# 1.5) 修复 chroot 环境（2026-12-27 实测：/tmp 缺失 + resolv.conf 符号链接导致 DNS 失败）
+mkdir -p /tmp /var/tmp /run
+if [ -L /etc/resolv.conf ]; then
+  _resolv=$(readlink -f /etc/resolv.conf)
+  mkdir -p "$(dirname "$_resolv")"
+  printf 'nameserver 223.5.5.5\nnameserver 119.29.29.29\nnameserver 114.114.114.114\n' > "$_resolv"
+else
+  printf 'nameserver 223.5.5.5\nnameserver 119.29.29.29\nnameserver 114.114.114.114\n' > /etc/resolv.conf
+fi
+
 # 1) 设置 root 密码（通用版默认：qqqun1053909905；请自行改强密码）
 ROOT_PASSWORD='qqqun1053909905'
 echo "root:${ROOT_PASSWORD}" | chpasswd
@@ -19,7 +29,9 @@ for f in /etc/apt/sources.list /etc/apt/sources.list.d/*; do
     sed -i 's/^[[:space:]]*deb /#deb /' "$f"
   fi
 done
-echo 'deb http://mirrors.ustc.edu.cn/debian bookworm main' > /etc/apt/sources.list.d/debian-main.list
+if ! grep -qE '^[[:space:]]*deb .*bookworm.* main' /etc/apt/sources.list /etc/apt/sources.list.d/*.list 2>/dev/null; then
+  echo 'deb http://mirrors.ustc.edu.cn/debian bookworm main' > /etc/apt/sources.list.d/debian-main.list
+fi
 timeout 300 apt-get -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 -o Acquire::Retries=1 update -y || echo '部分源更新失败，继续'
 timeout 1800 apt-get -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 -o Acquire::Retries=1 install -y --no-install-recommends \
   xserver-xorg xinit xfce4 xfce4-terminal xfdesktop4 lightdm lightdm-gtk-greeter \
@@ -29,7 +41,7 @@ timeout 1800 apt-get -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 
 # 2b) 在线装不上（网络被拦/超时）→ 下载离线包（GitHub 优先，轻麦直链兜底）→ 本地 apt 源安装
 if ! dpkg -s xfce4 >/dev/null 2>&1 || ! dpkg -s firefox-esr >/dev/null 2>&1; then
   echo '检测到 XFCE/浏览器未装成功，启用离线包安装...'
-  XFCE_OFFLINE_URLS='https://github.com/bwdd-ui/tianyi-fnos-oneclick/releases/download/v20261227/xfce-offline-bookworm-amd64.tar.gz https://www.qmpan.com/v/6N2BWeFP'
+  XFCE_OFFLINE_URLS='https://github.com/bwdd-ui/tianyi-fnos-oneclick/releases/download/v20261227/xfce-offline-bookworm-amd64.tar.gz https://gh-proxy.com/https://github.com/bwdd-ui/tianyi-fnos-oneclick/releases/download/v20261227/xfce-offline-bookworm-amd64.tar.gz https://www.qmpan.com/v/6N2BWeFP'
   _dl_ok=0
   for _u in $XFCE_OFFLINE_URLS; do
     echo "下载离线包: $_u"
@@ -52,16 +64,29 @@ if ! dpkg -s xfce4 >/dev/null 2>&1 || ! dpkg -s firefox-esr >/dev/null 2>&1; the
   fi
 fi
 
-# 3) 默认启动图形界面 + 自动登录 root 进 XFCE
+# 3) 默认启动图形界面 + 自动登录 root 进 XFCE（占 tty1，替换 fnOS TUI）
 systemctl set-default graphical.target
 systemctl enable lightdm 2>/dev/null || true
+# chroot 中 systemctl enable 可能失败 → 直接建 display-manager 符号链接
+if [ -f /lib/systemd/system/lightdm.service ]; then
+  ln -sf /lib/systemd/system/lightdm.service /etc/systemd/system/display-manager.service
+fi
+# lightdm 用 tty1；mask 掉 fnOS 的 getty@tty1（trim-tty TUI），否则 tty1 被占
 mkdir -p /etc/lightdm/lightdm.conf.d
 cat > /etc/lightdm/lightdm.conf.d/50-autologin.conf <<'AUTOLOGIN'
+[LightDM]
+minimum-vt=1
+
 [Seat:*]
 autologin-user=root
 autologin-user-timeout=0
 autologin-session=xfce
 AUTOLOGIN
+ln -sf /dev/null /etc/systemd/system/getty@tty1.service
+# 允许 root 自动登录（Debian 默认 PAM 会拦 root）
+if [ -f /etc/pam.d/lightdm-autologin ]; then
+  sed -i 's/^auth required pam_succeed_if.so user != root quiet_success/#&/' /etc/pam.d/lightdm-autologin
+fi
 
 # 4) 桌面「飞牛 NAS」图标 → 点击打开 http://127.0.0.1:5666
 mkdir -p /usr/share/pixmaps /root/Desktop /root/.config
@@ -159,5 +184,10 @@ grep -q '^PermitRootLogin yes' /etc/ssh/sshd_config || echo 'PermitRootLogin yes
 grep -q '^PasswordAuthentication yes' /etc/ssh/sshd_config || echo 'PasswordAuthentication yes' >> /etc/ssh/sshd_config
 ssh-keygen -A 2>/dev/null || true
 systemctl enable ssh 2>/dev/null || true
+# chroot 中 systemctl enable 可能失败 → 直接建符号链接
+mkdir -p /etc/systemd/system/multi-user.target.wants
+if [ -f /lib/systemd/system/ssh.service ]; then
+  ln -sf /lib/systemd/system/ssh.service /etc/systemd/system/multi-user.target.wants/ssh.service
+fi
 
 echo 'auto-setup 全部完成'
