@@ -1,6 +1,6 @@
 # 天翼云电脑 · 飞牛 fnOS 一键重装教程（通用分享版）
 
-> Windows 10 / 11 / Server 2022 x64 云电脑或实体机 → 飞牛 fnOS，全程脚本自动装。
+> **Windows Server 2022** x64 云电脑 / 实体机（基于 Windows 10，Build 20348，非 Windows 11）→ 飞牛 fnOS，全程脚本自动装。
 > ⚠️ **重装会全盘擦除硬盘**（Windows 和所有文件都没了）——先备份，能接受再做。
 >
 > GitHub 仓库：https://github.com/bwdd-ui/tianyi-fnos-oneclick
