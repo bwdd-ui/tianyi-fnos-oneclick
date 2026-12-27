@@ -45,4 +45,9 @@ reinstall.sh 本地补丁说明（通用版 · 2026-12-26）
    - 桌面图标：飞牛 NAS、牛管家、TgtoDrive、Frpc、资源库、终端、文件管理、系统设置（除终端外均用飞牛官方图标）
    - Frpc 管理台地址 http://127.0.0.1:7400；TgtoDrive 管理台 http://127.0.0.1:12366
    - 底部 XFCE 面板默认「智能隐藏」（autohide-behavior=1），鼠标移到底部才出现
+8) 声音（2026-12-27 补）
+   - 安装 pulseaudio / pulseaudio-utils / alsa-utils，取消 Master/PCM 静音并调音量
+   - 登录后自动启动 PulseAudio，默认输出设为声卡模拟立体声，音量 75%
+   - 浏览器播放无声：确认 XFCE 里 Firefox 重启过（让音频走 PulseAudio）；
+     天翼云电脑客户端需开启「声音」；B 站播放器/标签页不能是静音状态
 

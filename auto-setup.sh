@@ -36,6 +36,7 @@ timeout 300 apt-get -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 -
 timeout 1800 apt-get -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 -o Acquire::Retries=1 install -y --no-install-recommends \
   xserver-xorg xinit xfce4 xfce4-terminal xfdesktop4 lightdm lightdm-gtk-greeter \
   firefox-esr firefox-esr-l10n-zh-cn xdg-utils fonts-noto-cjk dbus-x11 x11-xserver-utils locales \
+  pulseaudio pulseaudio-utils alsa-utils \
   || echo '在线 apt 安装失败，尝试离线包...'
 
 # 2b) 在线装不上（网络被拦/超时）→ 下载离线包（GitHub 优先，轻麦直链兜底）→ 本地 apt 源安装
@@ -74,6 +75,32 @@ if [ -f /etc/locale.gen ]; then
 fi
 printf 'LANG=zh_CN.UTF-8\nLANGUAGE=zh_CN:zh\nLC_ALL=zh_CN.UTF-8\n' > /etc/default/locale
 printf 'LANG=zh_CN.UTF-8\nLANGUAGE=zh_CN:zh\nLC_ALL=zh_CN.UTF-8\n' > /etc/environment
+
+# 2d) 音频（PulseAudio 播放 + 取消静音；云电脑无声音时先检查客户端是否开启声音）
+if ! dpkg -s pulseaudio >/dev/null 2>&1; then
+  timeout 300 apt-get -o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15 -o Acquire::Retries=1 install -y --no-install-recommends pulseaudio pulseaudio-utils alsa-utils 2>/dev/null || true
+fi
+# 通过 ALSA 直接取消静音并调音量（chroot 中可能无 /dev/snd，失败无妨）
+amixer -c 0 sset Master 80% unmute >/dev/null 2>&1 || true
+amixer -c 0 sset PCM 80% unmute >/dev/null 2>&1 || true
+# 登录后启动 PulseAudio 并设默认输出/音量
+mkdir -p /usr/local/bin /root/.config/autostart
+cat > /usr/local/bin/fnos-sound.sh <<'SOUNDSH'
+#!/bin/sh
+sleep 2
+pactl set-sink-mute @DEFAULT_SINK@ 0 2>/dev/null || true
+pactl set-sink-volume @DEFAULT_SINK@ 75% 2>/dev/null || true
+SOUNDSH
+chmod +x /usr/local/bin/fnos-sound.sh
+cat > /root/.config/autostart/fnos-sound.desktop <<'SOUNDDESK'
+[Desktop Entry]
+Type=Application
+Name=Init Sound
+Exec=/usr/local/bin/fnos-sound.sh
+Hidden=false
+NoDisplay=false
+X-GNOME-Autostart-enabled=true
+SOUNDDESK
 
 # 3) 默认启动图形界面 + 自动登录 root 进 XFCE（占 tty1，替换 fnOS TUI）
 systemctl set-default graphical.target

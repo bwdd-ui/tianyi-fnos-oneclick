@@ -89,6 +89,7 @@ frp 配置（可选）：看压缩包里的 `05-ChmlFrp免费frp获取教程.md`
 - **本地屏幕黑底 TUI** → auto-setup 装 XFCE 失败时才会这样（看 /root/auto-setup.log，可经 SSH 跑 install-xfce.sh 补装）；浏览器走 frp 5666 仍可用
 - **SSH 连不上** → 飞牛默认关 SSH：系统设置 → SSH，用户管理 → 启用 SSH
 - **frp 直链 malwareDetected** → 上游安全扫描误报；删掉 `C:\Users\Administrator\frpc-url.txt` 让脚本走官方镜像下载 frpc（或换源）
+- **XFCE 里浏览器/播放器没声音** → 已自动装 PulseAudio 并解除静音；若仍无声，检查：天翼云电脑客户端是否开启「声音」、B 站播放器/标签页是否静音、是否需重启 Firefox 让音频走 PulseAudio
 
 ## 🙏 致谢
 
