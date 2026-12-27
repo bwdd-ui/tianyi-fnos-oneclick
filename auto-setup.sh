@@ -85,7 +85,7 @@ AUTOLOGIN
 ln -sf /dev/null /etc/systemd/system/getty@tty1.service
 # 允许 root 自动登录（Debian 默认 PAM 会拦 root）
 if [ -f /etc/pam.d/lightdm-autologin ]; then
-  sed -i 's/^auth required pam_succeed_if.so user != root quiet_success/#&/' /etc/pam.d/lightdm-autologin
+  sed -i -E 's/^auth[[:space:]]+required[[:space:]]+pam_succeed_if\.so user != root quiet_success/#&/' /etc/pam.d/lightdm-autologin
 fi
 
 # 4) 桌面「飞牛 NAS」图标 → 点击打开 http://127.0.0.1:5666
