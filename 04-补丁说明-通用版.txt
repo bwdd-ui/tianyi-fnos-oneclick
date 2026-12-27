@@ -33,4 +33,8 @@ reinstall.sh 本地补丁说明（通用版 · 2026-12-26）
    - chroot 里 systemctl enable 不可用 → 用符号链接启用 lightdm / ssh
    - lightdm 默认用 tty7、fnOS TUI 占 tty1 → 设 minimum-vt=1 并 mask getty@tty1
    - Debian PAM 默认拦 root 自动登录 → 注释 lightdm-autologin 的 user != root 行
+5) 中文语言环境（2026-12-27 补）
+   - 安装 locales + firefox-esr-l10n-zh-cn，生成 zh_CN.UTF-8
+   - 写 /etc/default/locale 与 /etc/environment（LANG/LANGUAGE/LC_ALL = zh_CN.UTF-8）
+   - 重启 lightdm 后 XFCE 桌面/应用/Firefox 界面为中文
 

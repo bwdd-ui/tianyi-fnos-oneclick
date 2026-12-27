@@ -35,7 +35,7 @@ fi
 timeout 300 apt-get -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 -o Acquire::Retries=1 update -y || echo '部分源更新失败，继续'
 timeout 1800 apt-get -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 -o Acquire::Retries=1 install -y --no-install-recommends \
   xserver-xorg xinit xfce4 xfce4-terminal xfdesktop4 lightdm lightdm-gtk-greeter \
-  firefox-esr xdg-utils fonts-noto-cjk dbus-x11 x11-xserver-utils \
+  firefox-esr firefox-esr-l10n-zh-cn xdg-utils fonts-noto-cjk dbus-x11 x11-xserver-utils locales \
   || echo '在线 apt 安装失败，尝试离线包...'
 
 # 2b) 在线装不上（网络被拦/超时）→ 下载离线包（GitHub 优先，轻麦直链兜底）→ 本地 apt 源安装
@@ -63,6 +63,17 @@ if ! dpkg -s xfce4 >/dev/null 2>&1 || ! dpkg -s firefox-esr >/dev/null 2>&1; the
     echo '离线包下载/解压失败；可稍后经 frp SSH 手动装 XFCE（日志见 /root/auto-setup.log）'
   fi
 fi
+
+# 2c) 中文语言环境（XFCE/系统界面中文；Firefox 中文语言包）
+if ! dpkg -s firefox-esr-l10n-zh-cn >/dev/null 2>&1; then
+  timeout 300 apt-get -o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15 -o Acquire::Retries=1 install -y --no-install-recommends locales firefox-esr-l10n-zh-cn 2>/dev/null || true
+fi
+if [ -f /etc/locale.gen ]; then
+  sed -i 's/^# *zh_CN.UTF-8 UTF-8/zh_CN.UTF-8 UTF-8/' /etc/locale.gen
+  locale-gen 2>/dev/null || true
+fi
+printf 'LANG=zh_CN.UTF-8\nLANGUAGE=zh_CN:zh\nLC_ALL=zh_CN.UTF-8\n' > /etc/default/locale
+printf 'LANG=zh_CN.UTF-8\nLANGUAGE=zh_CN:zh\nLC_ALL=zh_CN.UTF-8\n' > /etc/environment
 
 # 3) 默认启动图形界面 + 自动登录 root 进 XFCE（占 tty1，替换 fnOS TUI）
 systemctl set-default graphical.target
