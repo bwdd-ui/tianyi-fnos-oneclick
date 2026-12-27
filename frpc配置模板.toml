@@ -1,0 +1,24 @@
+# frpc 配置模板 —— 装机前填好，装完飞牛自动连上你的 frp 服务器
+# 用法：填好后保存为 C:\Users\Administrator\frpc.toml
+# 安装命令末尾追加:  --frpc-config "C:/Users/Administrator/frpc.toml"
+
+serverAddr = "你的云服务器公网IP"      # 必填：运行 frps 的服务器
+serverPort = 7000                      # 必填：frps 监听端口
+auth.method = "token"
+auth.token = "改成与frps一致的token"    # 必填
+
+# 飞牛 web 管理界面（装完初始化向导就在这里打开）
+[[proxies]]
+name = "fnos-web"
+type = "tcp"
+localIP = "127.0.0.1"
+localPort = 5666
+remotePort = 15666   # 外网访问端口，改成你想要的
+
+# SSH 应急通道（强烈建议保留，密码/系统问题时不至于失联）
+[[proxies]]
+name = "fnos-ssh"
+type = "tcp"
+localIP = "127.0.0.1"
+localPort = 22
+remotePort = 15222   # 外网 ssh 端口

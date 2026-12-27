@@ -1,0 +1,25 @@
+reinstall.sh 本地补丁说明（通用版 · 2026-12-26）
+===========================================
+本包里的 reinstall.sh 相对官方原版加了几处本地补丁（可对照 reinstall-原版无补丁.sh）：
+
+1) auto-setup 自动定制钩子
+   - 把 auto-setup.sh 放在 reinstall.sh 同目录（C:\Users\Administrator\）
+   - reinstall.sh 运行时把它打包进安装器 initrd 的 /configs/，并在 trans.sh 的
+     fnos 安装流程末尾（add_fix_eth_name_systemd_service $os_dir 之后）插入：
+       if [ -f /configs/auto-setup.sh ]; then ... chroot /os /bin/bash /root/auto-setup.sh ...
+   - 效果：飞牛安装完成前，自动 chroot 进新系统执行 auto-setup.sh
+     （默认：设 root 密码、装 XFCE 桌面、开 SSH）
+   - auto-setup.sh（ROOT_PASSWORD 已设为 qqqun1053909905）
+
+2) frpc 直链覆盖 + tar 成员自动识别
+   - 若 reinstall.sh 同目录存在 frpc-url.txt，会写入 initrd /configs/frpc_url
+   - trans.sh: frpc_url=$(cat /configs/frpc_url 2>/dev/null || get_frpc_url linux)
+   - 同时把 tar 的成员路径从 "$basename/frpc" 改成 tar tzf 自动找 */frpc
+     （为了兼容 123 云盘那种没有文件名的短直链）
+   - 并给 frpc 下载调用加了 true（开启 daocloud 国内镜像兜底）
+
+3) 其它
+   - 保持原版其它逻辑未改
+   - 回退：换用 reinstall-原版无补丁.sh 即可回到官方原版（就没有自动定制/直链覆盖）
+
+本说明不含任何密码、token、账号或私有链接。

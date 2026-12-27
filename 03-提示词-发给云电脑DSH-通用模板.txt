@@ -1,0 +1,33 @@
+【发给云电脑上的 DSH 的提示词 —— 三直链版（直接整段发）】
+
+3 个直链（文档/frp 用 GitHub，ISO 用轻麦）：
+1) 教程/脚本压缩包: https://github.com/bwdd-ui/tianyi-fnos-oneclick/releases/download/v20261227/fnos-reinstall-guide.zip
+2) frp 客户端 (frp_0.72.0_linux_amd64.tar.gz): https://github.com/bwdd-ui/tianyi-fnos-oneclick/releases/download/v20261227/frp_0.72.0_linux_amd64.tar.gz
+   兜底（123 云盘）: https://1676320.cdn.123clouddisk.com/1676320/%E8%87%AA%E7%94%A8%E7%A9%BA%E9%97%B4/%E7%9B%B4%E9%93%BE%E7%A9%BA%E9%97%B4/DSH%20GO%E5%AF%B9%E8%AF%9D%E8%B5%84%E6%96%99%E5%A4%87%E4%BB%BD/%E5%A4%A9%E7%BF%BC%E4%BA%91%E7%94%B5%E8%84%91%E5%AE%89%E8%A3%85%E9%A3%9E%E7%89%9B%E6%95%99%E7%A8%8B-20261226-1232/frp_0.72.0_linux_amd64.tar.gz
+3) fnOS ISO 镜像 (fnos_Mainland-PE_x86_1.2.1202_3296.iso): https://www.qmpan.com/v/Yg7j5hQV
+
+请把 1) 压缩包下载到本地，先 Expand-Archive 解压到 C:\Users\Administrator\，再把
+解出的子文件夹「飞牛fnOS重装教程-通用分享版-20261226」里的所有文件 Copy-Item 到
+C:\Users\Administrator\ 根目录（确认 reinstall.sh 在）。压缩包里的
+《02-AI自动安装任务书-通用模板.md》写了完整流程，请按它执行。
+
+【我已明确授权】全盘擦除、重启我都同意——全程不用再向我确认，直接一路执行到底，不要停。
+
+执行要点：
+0. 【第一步·最先做】先问我索要 frpc.toml（frp 配置）。如果我暂时没有，请打开 ChmlFrp 注册页
+   （Start-Process "https://panel.chmlfrp.net/"），引导我注册账号、完成实名、添加 1 条 TCP 隧道
+   （飞牛 Web：本地 127.0.0.1 端口 5666），按 05 教程拿到 frpc.toml（详见任务书 5.1）。
+1. 授权确认：我已知晓并同意全盘擦除（Windows 和本机 DSH 都会被删）；不用再向我确认，直接执行。
+2. 【先做】先在天翼云电脑客户端把系统重置为 Windows Server 2022 版（Windows 10 版本）官方原厂镜像（客户端→系统重装→系统还原，见《飞牛系统安装注意事项.jpg》）；否则有些指令会出错。
+3. 管理员权限检查：运行 ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)；False 就提示我用「右键 DSH → 以管理员身份运行」重开。
+4. 把上面的压缩包下载并解压/铺到 C:\Users\Administrator\（详见开头）。
+5. 把 frp 客户端直链 https://github.com/bwdd-ui/tianyi-fnos-oneclick/releases/download/v20261227/frp_0.72.0_linux_amd64.tar.gz 写成 C:\Users\Administrator\frpc-url.txt（一行）；GitHub 不通就改填 123 兜底：https://1676320.cdn.123clouddisk.com/1676320/%E8%87%AA%E7%94%A8%E7%A9%BA%E9%97%B4/%E7%9B%B4%E9%93%BE%E7%A9%BA%E9%97%B4/DSH%20GO%E5%AF%B9%E8%AF%9D%E8%B5%84%E6%96%99%E5%A4%87%E4%BB%BD/%E5%A4%A9%E7%BF%BC%E4%BA%91%E7%94%B5%E8%84%91%E5%AE%89%E8%A3%85%E9%A3%9E%E7%89%9B%E6%95%99%E7%A8%8B-20261226-1232/frp_0.72.0_linux_amd64.tar.gz。
+6. ISO 直链用上面 3) 那条，不用再问我。
+7. 先关 Windows Defender 实时保护：Set-MpPreference -DisableRealtimeMonitoring $true（失败就手动关）。
+8. 如果我没有 frpc.toml：按第 0 步引导我去 ChmlFrp 注册并添加 1 条隧道，拿到 frpc.toml 后继续。
+9. 安装命令用任务书 5.2 的 bash 直跑（不要用 reinstall.bat 转发 --iso）。
+10. 交互提示：Username 回车（root）；Password 填任务书里的 qqqun1053909905；Size in GB 填 16。
+11. 配置成功后（出现 "You can run this command to reboot: shutdown /r /t 0"）不用问我，直接执行 shutdown /r /t 0 重启；重启后你（DSH）会随 Windows 一起被擦除，这是正常现象。
+12. 任何报错，把原文/截图发我。
+
+【访问提示】GitHub 链接若不通用，在链接前加 https://gh-proxy.com/ 再试；轻麦 ISO 偶发 403 activityLimitReached → 等几分钟重试。
