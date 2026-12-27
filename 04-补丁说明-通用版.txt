@@ -42,6 +42,7 @@ reinstall.sh 本地补丁说明（通用版 · 2026-12-26）
    - 分辨率默认 1024x768 → 登录自动设 1920x1080
    - Firefox 中文：系统默认 pref（defaults/pref/zz-locale.js）+ profile user.js
 7) 桌面图标与面板（2026-12-27 补）
-   - 桌面图标：飞牛 NAS、牛管家、Frpc、资源库、终端、文件管理、系统设置（牛管家/Frpc/资源库/文件管理/系统设置用飞牛官方图标）
+   - 桌面图标：飞牛 NAS、牛管家、TgtoDrive、Frpc、资源库、终端、文件管理、系统设置（除终端外均用飞牛官方图标）
+   - Frpc 管理台地址 http://127.0.0.1:7400；TgtoDrive 管理台 http://127.0.0.1:12366
    - 底部 XFCE 面板默认「智能隐藏」（autohide-behavior=1），鼠标移到底部才出现
 
