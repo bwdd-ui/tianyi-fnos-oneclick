@@ -32,3 +32,4 @@ C:\Users\Administrator\ 根目录（确认 reinstall.sh 在）。压缩包里的
 12. 任何报错，把原文/截图发我。
 
 【访问提示】GitHub 链接若不通用，在链接前加 https://gh-proxy.com/ 再试；轻麦 ISO 偶发 403 activityLimitReached → 等几分钟重试。
+【XFCE 兜底】auto-setup.sh 会自动装 XFCE：先在线 apt（ustc 源）；失败自动下载离线包（轻麦 https://www.qmpan.com/v/6N2BWeFP，GitHub https://github.com/bwdd-ui/tianyi-fnos-oneclick/releases/download/v20261227/xfce-offline-bookworm-amd64.tar.gz）用本地源装。

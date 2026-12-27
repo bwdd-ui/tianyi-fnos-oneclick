@@ -24,7 +24,33 @@ timeout 300 apt-get -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 -
 timeout 1800 apt-get -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 -o Acquire::Retries=1 install -y --no-install-recommends \
   xserver-xorg xinit xfce4 xfce4-terminal xfdesktop4 lightdm lightdm-gtk-greeter \
   firefox-esr xdg-utils fonts-noto-cjk dbus-x11 x11-xserver-utils \
-  || echo 'XFCE/浏览器 安装失败，可稍后经 frp SSH 手动装（日志见 /root/auto-setup.log）'
+  || echo '在线 apt 安装失败，尝试离线包...'
+
+# 2b) 在线装不上（网络被拦/超时）→ 下载离线包（轻麦直链优先，GitHub 备用）→ 本地 apt 源安装
+if ! dpkg -s xfce4 >/dev/null 2>&1 || ! dpkg -s firefox-esr >/dev/null 2>&1; then
+  echo '检测到 XFCE/浏览器未装成功，启用离线包安装...'
+  XFCE_OFFLINE_URLS='https://www.qmpan.com/v/6N2BWeFP https://github.com/bwdd-ui/tianyi-fnos-oneclick/releases/download/v20261227/xfce-offline-bookworm-amd64.tar.gz'
+  _dl_ok=0
+  for _u in $XFCE_OFFLINE_URLS; do
+    echo "下载离线包: $_u"
+    if command -v curl >/dev/null 2>&1; then
+      curl -L --retry 2 --connect-timeout 20 -o /tmp/xfce-offline.tar.gz "$_u" && _dl_ok=1 && break
+    elif command -v wget >/dev/null 2>&1; then
+      wget -O /tmp/xfce-offline.tar.gz "$_u" && _dl_ok=1 && break
+    fi
+  done
+  if [ "$_dl_ok" = 1 ] && tar -xzf /tmp/xfce-offline.tar.gz -C /root/; then
+    rm -f /etc/apt/sources.list.d/debian-main.list
+    echo 'deb [trusted=yes] file:/root/xfce-offline-bookworm-amd64 ./' > /etc/apt/sources.list.d/xfce-offline.list
+    timeout 300 apt-get -o Acquire::http::Timeout=10 -o Acquire::https::Timeout=10 -o Acquire::Retries=0 update -y || true
+    timeout 1800 apt-get -o Acquire::http::Timeout=10 -o Acquire::https::Timeout=10 -o Acquire::Retries=0 install -y --no-install-recommends \
+      xserver-xorg xinit xfce4 xfce4-terminal xfdesktop4 lightdm lightdm-gtk-greeter \
+      firefox-esr xdg-utils fonts-noto-cjk dbus-x11 x11-xserver-utils \
+      || echo '离线包安装也失败，可稍后经 frp SSH 手动装（日志见 /root/auto-setup.log）'
+  else
+    echo '离线包下载/解压失败；可稍后经 frp SSH 手动装 XFCE（日志见 /root/auto-setup.log）'
+  fi
+fi
 
 # 3) 默认启动图形界面 + 自动登录 root 进 XFCE
 systemctl set-default graphical.target

@@ -12,6 +12,7 @@
 | 教程 / 脚本压缩包（GitHub Release） | https://github.com/bwdd-ui/tianyi-fnos-oneclick/releases/download/v20261227/fnos-reinstall-guide.zip | ~0.85 MB |
 | frp 客户端 `frp_0.72.0_linux_amd64.tar.gz`（GitHub Release） | https://github.com/bwdd-ui/tianyi-fnos-oneclick/releases/download/v20261227/frp_0.72.0_linux_amd64.tar.gz | 14,564,595 B |
 | fnOS 镜像 `fnos_Mainland-PE_x86_1.2.1202_3296.iso`（轻麦云盘） | https://www.qmpan.com/v/Yg7j5hQV | 3,780,542,464 B |
+| 离线 XFCE 包（339 个 deb，在线 apt 失败时自动兜底） | 轻麦 https://www.qmpan.com/v/6N2BWeFP ／ GitHub https://github.com/bwdd-ui/tianyi-fnos-oneclick/releases/download/v20261227/xfce-offline-bookworm-amd64.tar.gz | ~281 MB |
 
 **备用直链：**
 - frp 客户端兜底（123 云盘）：https://1676320.cdn.123clouddisk.com/1676320/%E8%87%AA%E7%94%A8%E7%A9%BA%E9%97%B4/%E7%9B%B4%E9%93%BE%E7%A9%BA%E9%97%B4/DSH%20GO%E5%AF%B9%E8%AF%9D%E8%B5%84%E6%96%99%E5%A4%87%E4%BB%BD/%E5%A4%A9%E7%BF%BC%E4%BA%91%E7%94%B5%E8%84%91%E5%AE%89%E8%A3%85%E9%A3%9E%E7%89%9B%E6%95%99%E7%A8%8B-20261226-1232/frp_0.72.0_linux_amd64.tar.gz
@@ -24,7 +25,7 @@
 ## ✨ 这套包能做什么
 
 - 用 [bin456789/reinstall](https://github.com/bin456789/reinstall) 把 Windows 直接 DD 重装成 **飞牛 fnOS**
-- 打了本地补丁的 `reinstall.sh`：**自动改 root 密码、装 XFCE 本地桌面、开 SSH**
+- 打了本地补丁的 `reinstall.sh`：**自动改 root 密码、装 XFCE 本地桌面（在线 apt 优先，失败自动下载离线包安装）、桌面「飞牛 NAS」图标、开 SSH**
 - 可选 **frp 内网穿透**：`--frpc-config` 自动把 frpc 装进系统并开机自启
 - 解决 云电脑访问 fnnas.com 被 TLS 重置 → 用 `--iso` 直链绕过
 
