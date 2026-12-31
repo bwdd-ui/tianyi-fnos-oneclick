@@ -961,10 +961,19 @@ StartupNotify=false
 ICONEOF
   chmod +x "/root/Desktop/$file"
 }
-add_icon "牛管家.desktop" "牛管家" 'sh -c "firefox-esr http://127.0.0.1:38080 || xdg-open http://127.0.0.1:38080"' "/usr/share/pixmaps/fnos-cowbutler.png" "打开牛管家 CowButler"
-add_icon "Frpc.desktop" "Frpc" 'sh -c "firefox-esr http://127.0.0.1:7400 || xdg-open http://127.0.0.1:7400"' "/usr/share/pixmaps/fnos-frpc.png" "打开 Frpc 管理界面"
-add_icon "TgtoDrive.desktop" "TgtoDrive" 'sh -c "firefox-esr http://127.0.0.1:12366 || xdg-open http://127.0.0.1:12366"' "/usr/share/pixmaps/fnos-tgtdrive.png" "打开 TgtoDrive 管理台"
-add_icon "资源库.desktop" "资源库" 'sh -c "firefox-esr http://127.0.0.1:3211 || xdg-open http://127.0.0.1:3211"' "/usr/share/pixmaps/fnos-resource.png" "打开资源库"
+# 以下为“用户专属应用”图标：只有对应应用目录存在时才创建，避免通用安装出现死快捷方式
+if [ -d /usr/local/apps/@appcenter/cowbutler ]; then
+  add_icon "牛管家.desktop" "牛管家" 'sh -c "firefox-esr http://127.0.0.1:38080 || xdg-open http://127.0.0.1:38080"' "/usr/share/pixmaps/fnos-cowbutler.png" "打开牛管家 CowButler"
+fi
+if [ -d /var/apps/frpc ]; then
+  add_icon "Frpc.desktop" "Frpc" 'sh -c "firefox-esr http://127.0.0.1:7400 || xdg-open http://127.0.0.1:7400"' "/usr/share/pixmaps/fnos-frpc.png" "打开 Frpc 管理界面"
+fi
+if [ -d /vol1/1000/docker/tgtodrive ]; then
+  add_icon "TgtoDrive.desktop" "TgtoDrive" 'sh -c "firefox-esr http://127.0.0.1:12366 || xdg-open http://127.0.0.1:12366"' "/usr/share/pixmaps/fnos-tgtdrive.png" "打开 TgtoDrive 管理台"
+fi
+if [ -d /vol1/@appshare/fn-deepseek-harness/resource-library ]; then
+  add_icon "资源库.desktop" "资源库" 'sh -c "firefox-esr http://127.0.0.1:3211 || xdg-open http://127.0.0.1:3211"' "/usr/share/pixmaps/fnos-resource.png" "打开资源库"
+fi
 add_icon "终端.desktop" "终端" "xfce4-terminal" "utilities-terminal" "打开终端"
 add_icon "文件管理.desktop" "文件管理" "thunar" "/usr/share/pixmaps/fnos-filemanager.png" "打开文件管理器"
 add_icon "系统设置.desktop" "系统设置" "xfce4-settings-manager" "/usr/share/pixmaps/fnos-setting.png" "打开系统设置"

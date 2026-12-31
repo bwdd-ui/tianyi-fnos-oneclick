@@ -72,7 +72,7 @@ frp 配置（可选）：看压缩包里的 `05-ChmlFrp免费frp获取教程.md`
 | 03-提示词-发给云电脑DSH-通用模板.txt | 发给 DSH 的提示词（三直链版） |
 | 04-补丁说明-通用版.txt | reinstall.sh 本地补丁原理/回退 |
 | 05-ChmlFrp免费frp获取教程.md | 免费 frp 申请教程 |
-| auto-setup.sh | 安装时自动定制（root 密码 / XFCE 中文桌面 + 浏览器 + 桌面图标（飞牛 NAS、牛管家、TgtoDrive、Frpc、资源库、终端、文件管理、系统设置）/ root 自动登录 / SSH / 底部面板智能隐藏） |
+| auto-setup.sh | 安装时自动定制（root 密码 / XFCE 中文桌面 + 浏览器 + 桌面图标（默认飞牛 NAS、终端、文件管理、系统设置；牛管家/Frpc/TgtoDrive/资源库仅在已有该应用时创建）/ root 自动登录 / SSH / 底部面板智能隐藏） |
 | frpc-url.txt | frp 客户端直链（已填） |
 | frpc配置模板.toml | 自己 frp 服务器的配置模板 |
 | reinstall.sh / reinstall-原版无补丁.sh | 补丁版（用这个）/ 官方原版备份 |
